@@ -3,6 +3,7 @@ import Breadcrumb from '@/components/shared/Breadcrumb';
 import StorySection from '@/components/about/StorySection';
 import Timeline from '@/components/about/Timeline';
 import SkillsSection from '@/components/about/SkillsSection';
+import ProjectsSection from '@/components/about/ProjectsSection';
 
 export const metadata = {
   title: 'Về tôi',
@@ -26,6 +27,7 @@ export default function AboutPage() {
       </div>
       <StorySection />
       <Timeline />
+      <ProjectsSection />
       <SkillsSection />
     </>
   );

@@ -42,6 +42,15 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Project {
+  name: string;
+  /** Employer the work was done under. */
+  org: string;
+  period: string;
+  summary: string;
+  stack: string[];
+}
+
 export interface Journey {
   slug: string;
   title: string;
