@@ -2,8 +2,6 @@ import { projects } from '@/data/projects';
 import SectionHeading from '@/components/shared/SectionHeading';
 
 export default function ProjectsSection() {
-  if (projects.length === 0) return null;
-
   // Group by employer, keeping the order the data file lists them in (newest first).
   const groups = projects.reduce<{ org: string; items: typeof projects }[]>((acc, project) => {
     const last = acc[acc.length - 1];
@@ -20,6 +18,15 @@ export default function ProjectsSection() {
           subtitle="Những hệ thống mình đã tham gia phát triển, từ quầy bán hàng và kho đến báo cáo doanh thu."
         />
 
+        <article className="mt-8 border-s-2 border-primary ps-4 sm:ps-6">
+          <p className="eyebrow">Dự án cá nhân · Đang phát triển</p>
+          <h3 className="card-title mt-2 text-xl sm:text-2xl">Quản lý tài chính cá nhân trên Odoo 20</h3>
+          <p className="mt-2 max-w-[65ch] text-base leading-7 text-muted-foreground">
+            Mình đang viết các module để theo dõi thu chi, lập ngân sách và quản lý các khoản
+            tiết kiệm trên Odoo 20. Ngoài phần tổng quan tài chính, mình còn xây dựng các chức năng
+            theo dõi công nợ, thẻ tín dụng, hóa đơn và voucher.
+          </p>
+        </article>
         <div className="mt-8 space-y-10 lg:mt-10 lg:space-y-12">
           {groups.map((group) => (
             <div key={group.org} className="grid gap-x-10 gap-y-4 lg:grid-cols-[12rem_1fr]">
