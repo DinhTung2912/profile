@@ -7,6 +7,7 @@ export function pageMetadata(
   type: 'website' | 'article' = 'website',
 ): Metadata {
   const shareTitle = `${title} — Nguyễn Đình Tùng`;
+  const images = [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Nguyễn Đình Tùng — Odoo Developer' }];
   return {
     title,
     description,
@@ -18,7 +19,8 @@ export function pageMetadata(
       title: shareTitle,
       description,
       url: path,
+      images,
     },
-    twitter: { card: 'summary_large_image', title: shareTitle, description },
+    twitter: { card: 'summary_large_image', title: shareTitle, description, images },
   };
 }
