@@ -22,10 +22,14 @@ export default function ProjectsSection() {
           <p className="eyebrow">Dự án cá nhân · Đang phát triển</p>
           <h3 className="card-title mt-2 text-xl sm:text-2xl">Quản lý tài chính cá nhân trên Odoo 20</h3>
           <p className="mt-2 max-w-[65ch] text-base leading-7 text-muted-foreground">
-            Mình đang viết các module để theo dõi thu chi, lập ngân sách và quản lý các khoản
-            tiết kiệm trên Odoo 20. Ngoài phần tổng quan tài chính, mình còn xây dựng các chức năng
-            theo dõi công nợ, thẻ tín dụng, hóa đơn và voucher.
+            Mình đang xây dựng một bộ công cụ trên Odoo 20 để quản lý thu chi, ngân sách và
+            những việc cá nhân hằng ngày.
           </p>
+          <ul className="mt-3 max-w-[65ch] list-disc space-y-2 ps-5 text-base leading-7 text-muted-foreground marker:text-primary">
+            <li><strong className="font-medium text-foreground">Tài chính.</strong> Đối chiếu số dư, theo dõi hóa đơn đến hạn và so sánh tiền hoàn thẻ dự kiến với số thực nhận.</li>
+            <li><strong className="font-medium text-foreground">Đồ dùng và voucher.</strong> Tra vị trí cất đồ, theo dõi thời hạn bảo hành và xem voucher nào sắp hết hạn.</li>
+            <li><strong className="font-medium text-foreground">Bể cá thành tích.</strong> Bể cá ghi nhận những lần mình trả xong một khoản nợ hoặc đạt mục tiêu tiết kiệm.</li>
+          </ul>
         </article>
         <div className="mt-8 space-y-10 lg:mt-10 lg:space-y-12">
           {groups.map((group) => (
