@@ -9,7 +9,15 @@ export default function SkillsSection() {
           {profile.skillGroups.map((group) => (
             <div key={group.category} className="border-t border-border-strong py-4">
               <dt className="font-semibold">{group.category}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{group.items.join(' · ')}</dd>
+              <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {group.category === 'Odoo ERP' ? (
+                  <ul className="space-y-2">
+                    <li><strong className="font-medium text-foreground">Phát triển module</strong> · Odoo 14+, ORM, model, view, action, menu và workflow.</li>
+                    <li><strong className="font-medium text-foreground">Phân quyền</strong> · Access Right và Record Rule.</li>
+                    <li><strong className="font-medium text-foreground">Báo cáo</strong> · QWeb và Excel.</li>
+                  </ul>
+                ) : group.items.join(' · ')}
+              </dd>
             </div>
           ))}
         </dl>
