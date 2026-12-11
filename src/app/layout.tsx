@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/shared/ThemeProvider';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import ElephantGreeter from '@/components/layout/ElephantGreeter';
 import ScrollToTop from '@/components/layout/ScrollToTop';
 import { SITE_URL } from '@/lib/site';
 import StructuredData from '@/components/shared/StructuredData';
@@ -85,6 +86,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <ScrollToTop />
+          <ElephantGreeter />
         </ThemeProvider>
       </body>
     </html>

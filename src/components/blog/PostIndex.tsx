@@ -15,19 +15,12 @@ interface PostIndexProps {
 export default function PostIndex({ posts }: PostIndexProps) {
   return (
     <ol className="divide-y divide-border border-t border-border">
-      {posts.map((post, index) => (
+      {posts.map((post) => (
         <li key={post.slug}>
           <Link
             href={`/blog/${post.slug}`}
-            className="group grid gap-x-6 gap-y-1 py-7 sm:grid-cols-[3rem_1fr] sm:gap-x-8 sm:py-9"
+            className="group block py-7 sm:py-9"
           >
-            <span
-              className="font-serif text-xl leading-none text-border-strong tabular-nums transition-colors group-hover:text-primary sm:pt-1.5 sm:text-2xl"
-              aria-hidden="true"
-            >
-              {String(index + 1).padStart(2, '0')}
-            </span>
-
             <div className="min-w-0">
               <p className="meta-row text-xs">
                 <span className="eyebrow">{post.category}</span>

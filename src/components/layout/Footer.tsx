@@ -68,7 +68,7 @@ export default function Footer() {
                 quick actions, not for repeating it. */}
             <a
               href={`mailto:${profile.email}`}
-              className="mt-3 -mx-1 block truncate rounded-md px-1 py-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
+              className="mt-3 block w-fit max-w-full truncate rounded-md py-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
             >
               {profile.email}
             </a>

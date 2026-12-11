@@ -15,26 +15,25 @@ export default function HeroSection() {
           </p>
 
           <h1 className="display-title mt-4 max-w-[18ch] text-foreground">
-            Xây dựng hệ thống Odoo ERP ổn định và dễ bảo trì.
+            {profile.name}
           </h1>
 
           <p className="body-copy mt-6">
-            Mình là {profile.name}. Công việc của mình là phát triển module, tùy chỉnh quy trình
-            nghiệp vụ, làm báo cáo, tích hợp REST API/XML-RPC và xử lý dữ liệu PostgreSQL cho những
-            hệ thống đang chạy thật.
+            Mình viết và vận hành các module Odoo cho công việc hằng ngày, từ quét số serial
+            tại quầy bán hàng đến đối soát dữ liệu giữa hai hệ thống.
           </p>
 
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            {profile.personalIntro} Mình viết lại ở đây những gì học được trong công việc và trên
-            đường phát triển bản thân.
+            Từ công việc lập trình, mình đang đi sâu hơn vào phân tích nghiệp vụ để phát triển
+            theo hướng Odoo Technical Consultant.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/about"
+              href="/about#du-an"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
-              Xem kinh nghiệm
+              Xem dự án
               <ArrowRight
                 className="size-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"

@@ -7,7 +7,7 @@ import { Project } from '../lib/types';
  */
 export const projects: Project[] = [
   {
-    name: 'Hệ thống DMS & cổng B2B — BNI',
+    name: 'Hệ thống DMS & cổng B2B — phân phối thiết bị',
     org: 'Minara',
     period: '2026',
     summary:
@@ -15,7 +15,7 @@ export const projects: Project[] = [
     stack: ['Odoo 19', 'Python', 'QWeb', 'PostgreSQL'],
   },
   {
-    name: 'POS & quản lý IMEI — TabletPlaza',
+    name: 'POS & quản lý IMEI — bán lẻ thiết bị',
     org: 'Minara',
     period: '2026',
     summary:
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     stack: ['Odoo 17', 'Point of Sale', 'Python', 'PostgreSQL'],
   },
   {
-    name: 'Nâng cấp Odoo 17 → 19 — TabletPlaza',
+    name: 'Nâng cấp Odoo 17 → 19 — bán lẻ thiết bị',
     org: 'Minara',
     period: '2026',
     summary:
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     stack: ['Odoo 19', 'PostgreSQL', 'Docker'],
   },
   {
-    name: 'Nâng cấp Odoo 18 → 19 — The Sam House',
+    name: 'Nâng cấp Odoo 18 → 19 — bán lẻ',
     org: 'Minara',
     period: '2026',
     summary:

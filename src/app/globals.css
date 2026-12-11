@@ -83,6 +83,12 @@
   ::after {
     border-color: var(--border);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
 }
 
 html {
@@ -105,12 +111,6 @@ body {
   background: var(--primary);
 }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-  border-radius: 0.25rem;
-}
-
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -126,253 +126,260 @@ body {
   background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
 }
 
-/* ---------------------------------------------------------------- layout */
+@layer components {
+  /* ---------------------------------------------------------------- layout */
 
-.site-container {
-  width: min(100% - 2.5rem, 68rem);
-  margin-inline: auto;
-}
-
-@media (min-width: 640px) {
   .site-container {
-    width: min(100% - 4rem, 68rem);
+    width: min(100% - 2.5rem, 68rem);
+    margin-inline: auto;
   }
-}
 
-/* Narrower measure for long-form reading (article bodies). */
-.reading-container {
-  width: min(100% - 2.5rem, 46rem);
-  margin-inline: auto;
-}
+  @media (min-width: 640px) {
+    .site-container {
+      width: min(100% - 4rem, 68rem);
+    }
+  }
 
-@media (min-width: 640px) {
+  /* Narrower measure for long-form reading (article bodies). */
   .reading-container {
-    width: min(100% - 4rem, 46rem);
+    width: min(100% - 2.5rem, 46rem);
+    margin-inline: auto;
   }
-}
 
-/* Vertical rhythm between homepage bands. */
-.section-space {
-  padding-block: clamp(3.25rem, 6vw, 5rem);
-}
+  @media (min-width: 640px) {
+    .reading-container {
+      width: min(100% - 4rem, 46rem);
+    }
+  }
 
-/* Same bottom rhythm as `section-space`, tighter on top — for the first section
-   under a page header, which already supplies its own headroom. Declared as its
-   own class because `.section-space` is unlayered and so outranks `pt-*`. */
-.section-space-after-header {
-  padding-top: clamp(1.75rem, 2.5vw, 2.5rem);
-  padding-bottom: clamp(3.25rem, 6vw, 5rem);
-}
+  /* Reserve room from first paint for the fixed scroll and mascot controls. */
+  @media (width < 80rem) {
+    :is(main, footer) :is(.site-container, .reading-container) {
+      padding-inline-end: 1.75rem;
+    }
+  }
 
-/* Top/bottom padding for a standalone page under the sticky header. */
-.page-space {
-  padding-top: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(4rem, 8vw, 6rem);
-}
+  @media (40rem <= width < 80rem) {
+    :is(main, footer) :is(.site-container, .reading-container) {
+      padding-inline-end: 2.5rem;
+    }
+  }
 
-/* ------------------------------------------------------------ typography */
+  /* Vertical rhythm between homepage bands. */
+  .section-space {
+    padding-block: clamp(3.25rem, 6vw, 5rem);
+  }
 
-/* Two small-caps roles, and only two: `eyebrow` marks a section (accent tone),
-   `label-caps` titles a sub-block (muted tone). Same metrics so they read as
-   one system. */
-.eyebrow,
-.label-caps {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
+  /* Top/bottom padding for a standalone page under the sticky header. */
+  .page-space {
+    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+  }
 
-.eyebrow {
-  color: var(--primary);
-}
+  /* ------------------------------------------------------------ typography */
 
-.label-caps {
-  color: var(--muted-foreground);
-}
+  /* Two small-caps roles, and only two: `eyebrow` marks a section (accent tone),
+     `label-caps` titles a sub-block (muted tone). Same metrics so they read as
+     one system. */
+  .eyebrow,
+  .label-caps {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
 
-/* Key label inside a definition list or list item — lighter than `label-caps`
-   so it sits under, not beside, the block headings. */
-.label-field {
-  display: block;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+  .eyebrow {
+    color: var(--primary);
+  }
 
-.display-title {
-  font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(2.25rem, 5.2vw, 3.5rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-}
+  .label-caps {
+    color: var(--muted-foreground);
+  }
 
-.section-title {
-  font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
+  /* Key label inside a definition list or list item — lighter than `label-caps`
+     so it sits under, not beside, the block headings. */
+  .label-field {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 
-.card-title {
-  font-family: var(--font-lora), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  line-height: 1.3;
-}
+  .display-title {
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: clamp(2.25rem, 5.2vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
 
-.body-copy {
-  max-width: 62ch;
-  color: var(--muted-foreground);
-  font-size: clamp(1rem, 1.4vw, 1.0625rem);
-  line-height: 1.75;
-}
+  .section-title {
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
 
-/* Small meta rows: date • location • reading time */
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
+  .card-title {
+    font-family: var(--font-lora), Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+  }
 
-/* Decorative separator: dimmed relative to the meta text, but still legible. */
-.meta-sep {
-  color: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
-}
+  .body-copy {
+    max-width: 62ch;
+    color: var(--muted-foreground);
+    font-size: clamp(1rem, 1.4vw, 1.0625rem);
+    line-height: 1.75;
+  }
 
-/* ----------------------------------------------------------------- cards */
+  /* Small meta rows: date • location • reading time */
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 0.875rem;
-  background: var(--surface);
-  transition: border-color 0.2s ease;
-}
+  /* Decorative separator between metadata fields. */
+  .meta-sep {
+    color: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+  }
 
-.card:hover {
-  border-color: var(--border-strong);
-}
+  /* ----------------------------------------------------------------- cards */
 
-/* The link fills the card and `overflow: hidden` clips its outline, so the
-   focus ring is drawn on the card itself. Covers both shapes: a card wrapping
-   a link, and a card that *is* a button. */
-.card:focus-visible,
-.card:has(:focus-visible) {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+    transition: border-color 0.2s ease;
+  }
 
-.card :focus-visible {
-  outline: none;
-}
+  .card:hover {
+    border-color: var(--border-strong);
+  }
 
-/* Neutral backdrop behind images while they load, so cards never flash white. */
-.media-frame {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface-muted);
-}
+  /* The link fills the card and `overflow: hidden` clips its outline, so the
+     focus ring is drawn on the card itself. Covers both shapes: a card wrapping
+     a link, and a card that *is* a button. */
+  .card:focus-visible,
+  .card:has(:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
 
-/* --------------------------------------------------------------- article */
+  .card :focus-visible {
+    outline: none;
+  }
 
-.prose {
-  color: var(--muted-foreground);
-  font-size: 1.0625rem;
-  line-height: 1.8;
-}
-.prose > * + * {
-  margin-top: 1.35rem;
-}
-.prose h2 {
-  margin-top: 2.5rem;
-  margin-bottom: -0.35rem;
-  color: var(--foreground);
-  font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-.prose h3 {
-  margin-top: 2rem;
-  margin-bottom: -0.5rem;
-  color: var(--foreground);
-  font-family: var(--font-lora), Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.prose ul,
-.prose ol {
-  padding-left: 1.35rem;
-}
-.prose ul {
-  list-style-type: disc;
-}
-.prose ol {
-  list-style-type: decimal;
-}
-.prose li + li {
-  margin-top: 0.4rem;
-}
-.prose li::marker {
-  color: var(--border-strong);
-}
-.prose strong {
-  color: var(--foreground);
-  font-weight: 600;
-}
-.prose a {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
-}
-.prose a:hover {
-  color: var(--primary-hover);
-  text-decoration-color: currentColor;
-}
-.prose blockquote {
-  border-left: 3px solid var(--primary);
-  padding-left: 1.15rem;
-  color: var(--foreground);
-  font-family: var(--font-lora), Georgia, serif;
-  font-size: 1.125rem;
-  font-style: italic;
-}
-.prose img {
-  border-radius: 0.75rem;
-}
-.prose code {
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 0.3rem;
-  padding: 0.1em 0.35em;
-  font-size: 0.9em;
-}
-.prose pre {
-  overflow-x: auto;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  padding: 1rem 1.15rem;
-}
-.prose pre code {
-  background: none;
-  border: 0;
-  padding: 0;
+  /* Neutral backdrop behind images while they load, so cards never flash white. */
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-muted);
+  }
+
+  /* --------------------------------------------------------------- article */
+
+  .prose {
+    color: var(--muted-foreground);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  .prose > * + * {
+    margin-top: 1.35rem;
+  }
+  .prose h2 {
+    margin-top: 2.5rem;
+    margin-bottom: -0.35rem;
+    color: var(--foreground);
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .prose h3 {
+    margin-top: 2rem;
+    margin-bottom: -0.5rem;
+    color: var(--foreground);
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.35rem;
+  }
+  .prose ul {
+    list-style-type: disc;
+  }
+  .prose ol {
+    list-style-type: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.4rem;
+  }
+  .prose li::marker {
+    color: var(--border-strong);
+  }
+  .prose strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .prose a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  }
+  .prose a:hover {
+    color: var(--primary-hover);
+    text-decoration-color: currentColor;
+  }
+  .prose blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 1.15rem;
+    color: var(--foreground);
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: 1.125rem;
+    font-style: italic;
+  }
+  .prose img {
+    border-radius: 0.75rem;
+  }
+  .prose code {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+  }
+  .prose pre {
+    overflow-x: auto;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.15rem;
+  }
+  .prose pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

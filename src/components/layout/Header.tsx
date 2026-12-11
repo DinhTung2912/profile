@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -18,10 +18,31 @@ export default function Header() {
 
   const setOpen = (next: boolean) => setOpenedOn(next ? pathname : null);
 
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const close = () => setOpenedOn(null);
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) close();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+        menuRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', escape);
+    desktop.addEventListener('change', close);
     return () => {
-      document.body.style.overflow = '';
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('keydown', escape);
+      desktop.removeEventListener('change', close);
     };
   }, [open]);
 
@@ -31,7 +52,7 @@ export default function Header() {
   const themeLabel = theme === 'light' ? 'Bật giao diện tối' : 'Bật giao diện sáng';
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="site-container flex h-16 items-center justify-between gap-4">
         <Logo />
 
@@ -73,6 +94,7 @@ export default function Header() {
           </button>
           <button
             type="button"
+            ref={menuRef}
             onClick={() => setOpen(!open)}
             className="grid size-10 place-items-center rounded-full text-foreground"
             aria-expanded={open}
@@ -88,10 +110,10 @@ export default function Header() {
         <nav
           id="mobile-navigation"
           aria-label="Điều hướng di động"
-          className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background md:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-border bg-background md:hidden"
         >
           <div className="site-container flex flex-col py-4">
-            {navigation.map((item, index) => (
+            {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -105,9 +127,6 @@ export default function Header() {
                   }`}
                 >
                   {item.label}
-                </span>
-                <span className="text-xs font-medium tabular-nums text-muted-foreground">
-                  {String(index + 1).padStart(2, '0')}
                 </span>
               </Link>
             ))}

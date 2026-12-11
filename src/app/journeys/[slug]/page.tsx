@@ -1,7 +1,7 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Calendar, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { journeys } from '@/data/journeys';
 import { formatDate } from '@/lib/utils';
@@ -27,11 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: journey.title,
-    description: journey.description,
-    alternates: { canonical: `/journeys/${slug}` },
-  };
+  return pageMetadata(journey.title, journey.description, `/journeys/${slug}`, 'article');
 }
 
 export default async function JourneyDetailPage({ params }: Props) {
@@ -58,7 +54,8 @@ export default async function JourneyDetailPage({ params }: Props) {
         <header className="reading-container">
           <Breadcrumb items={[{ label: 'Hành trình', href: '/journeys' }, { label: journey.title }]} />
 
-          <h1 className="display-title text-foreground">{journey.title}</h1>
+          <p className="eyebrow">{journey.category || 'Hành trình'}</p>
+          <h1 className="display-title mt-3 text-foreground">{journey.title}</h1>
 
           <div className="meta-row mt-5 border-t border-border pt-4 text-sm">
             <span className="inline-flex items-center gap-1.5">
@@ -78,19 +75,6 @@ export default async function JourneyDetailPage({ params }: Props) {
             )}
           </div>
         </header>
-
-        <div className="site-container mt-9">
-          <div className="media-frame aspect-16/9 w-full rounded-xl border border-border">
-            <Image
-              src={journey.image}
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 1088px) 100vw, 68rem"
-              className="object-cover"
-            />
-          </div>
-        </div>
 
         <div
           className="reading-container prose mt-10"

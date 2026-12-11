@@ -1,68 +1,59 @@
-import { projects } from '@/data/projects';
-import SectionHeading from '@/components/shared/SectionHeading';
+// Public examples are deliberately independent of the internal project catalog.
+const cases = [
+  {
+    title: 'Bán hàng theo số sê-ri',
+    problem: 'Khi bán một thiết bị tại quầy, thu ngân cần chọn đúng chiếc máy sẽ xuất kho.',
+    contribution: 'Mình phát triển thao tác quét mã tại quầy và chỉnh cách tra cứu thiết bị theo mã sản phẩm và số sê-ri.',
+    outcome: 'Chức năng quét mã đã được đưa vào sử dụng tại điểm bán.',
+  },
+  {
+    title: 'Đặt hàng trên cổng doanh nghiệp',
+    problem: 'Khách mua hàng cần theo dõi đơn và xem phiếu giao trực tuyến.',
+    contribution: 'Mình phát triển luồng đặt hàng trên cổng Odoo và thiết kế mẫu phiếu giao bằng QWeb.',
+    outcome: 'Khách có thể đặt hàng và xem phiếu giao ngay trên cổng.',
+  },
+  {
+    title: 'Đối soát dữ liệu giữa hai hệ thống',
+    problem: 'Khi số liệu ở hai hệ thống chênh nhau, người phụ trách nghiệp vụ cần biết bản ghi nào cần kiểm tra.',
+    contribution: 'Mình phát triển phần tích hợp qua API và viết truy vấn PostgreSQL để đối chiếu dữ liệu.',
+    outcome: 'Dữ liệu được đồng bộ giữa hai hệ thống để phục vụ đối soát.',
+  },
+];
 
 export default function ProjectsSection() {
-  if (projects.length === 0) return null;
-
-  // Group by employer, keeping the order the data file lists them in (newest first).
-  const groups = projects.reduce<{ org: string; items: typeof projects }[]>((acc, project) => {
-    const last = acc[acc.length - 1];
-    if (last && last.org === project.org) last.items.push(project);
-    else acc.push({ org: project.org, items: [project] });
-    return acc;
-  }, []);
-
   return (
-    <section id="du-an" className="section-space border-t border-border">
+    <section id="du-an" className="section-space border-t border-border bg-surface-muted">
       <div className="site-container">
-        <SectionHeading
-          eyebrow="Dự án"
-          title="Những hệ thống mình đã làm"
-          subtitle="Các dự án Odoo mình tham gia phát triển, tùy chỉnh, nâng cấp và đưa lên production."
-        />
-
-        <div className="mt-10 space-y-12">
-          {groups.map((group) => (
-            <div key={group.org} className="grid gap-x-10 gap-y-4 lg:grid-cols-[12rem_1fr]">
-              {/* Employer as a left rail instead of repeating it on every row. */}
-              <div className="lg:pt-6">
-                <h3 className="label-caps">{group.org}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {group.items.length} dự án
-                </p>
-              </div>
-
-              <ul className="divide-y divide-border border-t border-border">
-                {group.items.map((project) => (
-                  <li key={project.name} className="py-6">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h4 className="card-title text-lg text-foreground sm:text-xl">
-                        {project.name}
-                      </h4>
-                      <span className="text-xs tabular-nums text-muted-foreground">
-                        {project.period}
-                      </span>
-                    </div>
-
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                      {project.summary}
-                    </p>
-
-                    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Công nghệ">
-                      {project.stack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs text-foreground"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <h2 className="section-title">Dự án tiêu biểu</h2>
+        <div className="mt-8 divide-y divide-border-strong border-y border-border-strong">
+          {cases.map((item, index) => (
+            <details key={item.title} open={index === 0} className="group">
+              <summary className="cursor-pointer list-none py-5 [&::-webkit-details-marker]:hidden">
+                <h3 className="card-title flex items-center justify-between gap-4 text-xl group-hover:text-primary sm:text-2xl">
+                  {item.title}
+                  <span aria-hidden="true" className="text-2xl font-light text-primary group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-2xl font-light text-primary group-open:block">−</span>
+                </h3>
+              </summary>
+              <dl className="grid max-w-4xl gap-x-6 gap-y-2 pb-6 text-sm leading-relaxed sm:grid-cols-[10rem_1fr]">
+                <dt className="font-semibold">Bài toán</dt>
+                <dd className="text-muted-foreground">{item.problem}</dd>
+                <dt className="font-semibold">Phần mình thực hiện</dt>
+                <dd className="text-muted-foreground">{item.contribution}</dd>
+                <dt className="font-semibold">Kết quả</dt>
+                <dd className="text-muted-foreground">{item.outcome}</dd>
+              </dl>
+            </details>
           ))}
+        </div>
+        <div className="mt-10 max-w-3xl">
+          <h3 className="card-title text-xl">Các công việc khác</h3>
+          <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-muted-foreground marker:text-primary">
+            <li>Nâng cấp phiên bản Odoo cho hệ thống bán hàng và kiểm thử các thao tác tại quầy trước khi chuyển đổi.</li>
+            <li>Xây dựng module đặt lịch và trao đổi kết quả qua email. Thiết lập quyền xem, sửa cho thành viên trong nhóm dự án.</li>
+            <li>Tùy chỉnh cách tính doanh thu, hoa hồng và viết báo cáo QWeb, Excel theo nhu cầu của bộ phận nghiệp vụ.</li>
+            <li>Điều chỉnh biểu mẫu và luồng xử lý trên Odoo, hỗ trợ phát triển các phân hệ CRM, bán hàng và nhân sự.</li>
+          </ul>
         </div>
       </div>
     </section>

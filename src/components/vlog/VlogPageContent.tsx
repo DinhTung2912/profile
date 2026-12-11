@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { X } from 'lucide-react';
 import { videos } from '@/data/videos';
 import VideoCard from '@/components/vlog/VideoCard';
@@ -14,7 +15,7 @@ export default function VlogPageContent() {
 
   const handlePlay = (videoId: string) => {
     setSelectedVideoId(videoId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -62,7 +63,8 @@ export default function VlogPageContent() {
           <div className="mt-10">
             <EmptyState
               title="Chưa có video"
-              description="Mình chưa đăng video nào. Trong lúc chờ, bạn có thể xem các ghi chép kỹ thuật ở mục Blog."
+              description="Trong lúc chờ video đầu tiên, mời bạn đọc những ghi chép trong quá trình mình làm Odoo."
+              action={<Link href="/blog" className="font-semibold text-primary underline underline-offset-4">Đọc blog kỹ thuật</Link>}
             />
           </div>
         ) : (

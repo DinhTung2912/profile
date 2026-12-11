@@ -1,0 +1,74 @@
+.greeter {
+  position: fixed;
+  z-index: 40;
+  right: max(.25rem, min(.75rem, calc((100vw - 80rem) / 2)));
+  bottom: 4.75rem;
+  width: 4.75rem;
+  height: 4.75rem;
+}
+
+.bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 1.25rem);
+  width: max-content;
+  max-width: clamp(4rem, calc((100vw - 68rem) / 2 - 2rem), 12rem);
+  text-align: center;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.bubble:not(:empty) {
+  padding: .45rem .8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .8rem .8rem .2rem .8rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: .875rem;
+}
+
+.elephant { display: block; width: 100%; height: auto; overflow: visible; }
+
+.wave { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .elephant { transform-origin: 50% 100%; animation: jump 1.3s cubic-bezier(.3, .7, .4, 1) infinite; }
+  .shadow { transform-origin: 72px 124px; animation: shadow 1.3s cubic-bezier(.3, .7, .4, 1) infinite; }
+  .ear { transform-origin: 62px 50px; animation: ear .65s ease-in-out infinite alternate; }
+  .trunk { transform-origin: 36px 70px; animation: trunk 1.3s ease-in-out infinite; }
+  .tail { transform-origin: 110px 86px; animation: ear .5s ease-in-out infinite alternate; }
+  .eye { transform-origin: 40px 50px; animation: blink 4s infinite; }
+  .wave { transform-origin: 70% 70%; animation: wave 1.2s ease-in-out infinite; }
+}
+
+@keyframes jump {
+    0%, 100% { transform: translateY(0) scale(1.06, .92); }
+    18% { transform: translateY(0) scale(.96, 1.05); }
+    45% { transform: translateY(-0.9rem) scale(1, 1); }
+    70% { transform: translateY(0) scale(1.04, .95); }
+    82% { transform: translateY(-6px) scale(1, 1); }
+}
+@keyframes shadow { 0%, 100%, 70% { transform: scale(1); opacity: .14; } 45% { transform: scale(.6); opacity: .06; } }
+@keyframes ear { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@keyframes trunk { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(18deg); } }
+@keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-10deg); } }
+
+@media (width < 80rem) {
+  .bubble:not(:empty) {
+    max-width: 4rem;
+    padding: .4rem;
+    font-size: .8125rem;
+  }
+
+  .greeter {
+    right: 0;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (width < 640px) {
+  .greeter { right: .25rem; width: 2.5rem; height: 2.5rem; }
+  .bubble { display: none; }
+}

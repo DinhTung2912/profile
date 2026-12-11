@@ -1,6 +1,6 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
 import { Calendar, Clock } from 'lucide-react';
 import { posts } from '@/data/posts';
 import { formatDate } from '@/lib/utils';
@@ -27,11 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/blog/${slug}` },
-  };
+  return pageMetadata(post.title, post.excerpt, `/blog/${slug}`, 'article');
 }
 
 export default async function PostDetailPage({ params }: Props) {
@@ -75,20 +71,6 @@ export default async function PostDetailPage({ params }: Props) {
             </span>
           </div>
         </header>
-
-        {/* `fill` needs a positioned, sized parent — `.media-frame` supplies both. */}
-        <div className="site-container mt-9">
-          <div className="media-frame aspect-16/9 w-full rounded-xl border border-border">
-            <Image
-              src={post.image}
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 1088px) 100vw, 68rem"
-              className="object-cover"
-            />
-          </div>
-        </div>
 
         <div
           className="reading-container prose mt-10"

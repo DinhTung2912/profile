@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 import { MapPin } from 'lucide-react';
 import { GithubIcon, MailIcon, PhoneIcon } from '@/components/shared/BrandIcons';
 import { profile } from '@/data/profile';
@@ -6,11 +6,11 @@ import PageHeader from '@/components/shared/PageHeader';
 import Breadcrumb from '@/components/shared/Breadcrumb';
 import ContactForm from '@/components/contact/ContactForm';
 
-export const metadata: Metadata = {
-  title: 'Liên hệ',
-  description: 'Liên hệ với Nguyễn Đình Tùng — Odoo Developer.',
-  alternates: { canonical: '/contact' },
-};
+export const metadata = pageMetadata(
+  'Liên hệ',
+  'Liên hệ với Nguyễn Đình Tùng — Odoo Developer.',
+  '/contact',
+);
 
 export default function ContactPage() {
   const contactInfo = [
@@ -51,7 +51,7 @@ export default function ContactPage() {
           description="Hãy kết nối với mình để trao đổi về công việc Odoo/ERP, chia sẻ kinh nghiệm hoặc cơ hội hợp tác."
         />
 
-        <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-9 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <h2 className="label-caps">
               Thông tin liên hệ

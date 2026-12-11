@@ -12,9 +12,16 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const themeEvent = 'tung-theme-change';
 
+let sessionTheme: Theme | undefined;
+
 function getTheme(): Theme {
-  const stored = localStorage.getItem('theme');
-  if (stored === 'light' || stored === 'dark') return stored;
+  if (sessionTheme) return sessionTheme;
+  try {
+    const stored = localStorage.getItem('theme');
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch {
+    // In restricted browsing contexts, keep the choice for this visit.
+  }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
@@ -42,7 +49,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    localStorage.setItem('theme', theme === 'light' ? 'dark' : 'light');
+    const next = theme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem('theme', next);
+      sessionTheme = undefined;
+    } catch {
+      sessionTheme = next;
+    }
     window.dispatchEvent(new Event(themeEvent));
   };
 
